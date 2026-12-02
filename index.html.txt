@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My My Website</title> 
+</head>
+<body>
+  
+    <h1>Welcome to My Website</h1>
+
+    <h2>My Audio</h2>
+
+    <audio controls>
+        <source src="music.mpeg" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <h2>My Video</h2>
+
+    <video width="500" controls>
+        <source src="msa.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+
+<style>
+body{
+background-image:url("dev.jpeg");
+background-size:cover;
+background-position:center;
+background-repeat: no-repeat;
+}
+</style>
+
+
+
+    <h1 style="text-align: center; color: darkblue;">
+        ABOUT COS 107
+    </h1>
+
+    <hr>
+
+    <h2>Who We Are</h2>
+
+    <p>
+        Welcome to COS 107! We are dedicated to providing students
+        with basic computer knowledge, practical skills and
+        information about modern technology.
+    </p>
+
+    <h2>Our Mission</h2>
+
+    <p>
+        Our mission is to help students understand computer
+        technology and develop the digital skills needed for
+        education, communication and everyday activities.
+    </p>
+
+    <h2>Our Services</h2>
+
+    <ul>
+        <li>
+            <b>Computer Education:</b>
+            Providing basic computer knowledge and ICT education.
+        </li>
+
+        <li>
+            <b>Web Development:</b>
+            Teaching basic HTML and website development skills.
+        </li>
+
+        <li>
+            <b>Technical Support:</b>
+            Providing basic assistance with computer-related problems.
+        </li>
+    </ul>
+
+    <h2>Course Information</h2>
+
+    <p><b>Course Code:</b> COS 107</p>
+    <p><b>Level:</b> 100 Level</p>
+    <p><b>Institution:</b> Babcock University</p>
+
+    <hr>
+
+    <h2>Contact Us</h2>
+
+    <p>
+        Do you have questions or need more information?
+        Feel free to contact us.
+    </p>
+
+    <p>
+        <b>Phone Number:</b>
+        <a href="tel:07045823082">07045823082</a>
+    </p>
+
+    <p>
+        <b>Email Address:</b>
+        <a href="mailto:samuelomoyajowo12@gmail.com">
+            samuelomoyajowo12@gmail.com
+        </a>
+    </p>
+
+    <hr>
+
+    <p style="text-align: center;">
+        <a href="index.html">Back to Home</a>
+    </p>
+
+    <p style="text-align: center;">
+        &copy; 2026 COS 107. All Rights Reserved.
+    </p><table border "4">
+<font size "16">
+
+<tr>
+<th>S/N</th>
+<th>Names</th>
+<th>Matric</th>
+<th>Department</th>
+
+</tr>
+<tr>
+<td>1</td>
+<td>SAMUEL OMOYAJOWO</td>
+<td>26/2696</td>
+<td> CYBER SECURITY
+</tr>
+
+</tr>
+<tr>
+<td>2</td>
+<td>ATIGBI DIAMOND</td>
+<td>26/0708</td>
+<td> CYBER SECURITY
+</tr>
+
+</tr>
+<tr>
+<td>3</td>
+<td>BOKESHEMI DANIEL</td>
+<td>22/2235</td>
+<td> CYBER SECURITY
+</tr>
+
+</tr>
+<tr>
+<td>4</td>
+<td>IWAEGBE TIMOLEO</td>
+<td>26/1866</td>
+<td> CYBER SECURITY
+</tr>
+
+</tr>
+<tr>
+<td>5</td>
+<td>CHUKWUDI DAVID</td>
+<td>26/2818</td>
+<td> CYBER SECURITY
+</tr>
+
+</table>
+
+<form>
+      Name:<input type="text">
+      Email:<input type="email">
+      <br>
+         Password:<input type="password">
+      <br>
+      <br>
+         <input type="file">
+     <br>
+        <input type="checkbox">ssce
+        <input type="checkbox">bsce
+        <input type="checkbox">mba
+         <br><br>
+
+</body>
+</html>
+
+
