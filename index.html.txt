@@ -1,179 +1,1305 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My My Website</title> 
-</head>
-<body>
-  
-    <h1>Welcome to My Website</h1>
-
-    <h2>My Audio</h2>
-
-    <audio controls>
-        <source src="music.mpeg" type="audio/mpeg">
-        Your browser does not support audio.
-    </audio>
-
-    <h2>My Video</h2>
-
-    <video width="500" controls>
-        <source src="msa.mp4" type="video/mp4">
-        Your browser does not support video.
-    </video>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXA MUSIC STUDIO 2.0</title>
 
 <style>
+:root{
+  --bg:#090910;
+  --panel:#131321;
+  --panel2:#1b1b2c;
+  --purple:#915cff;
+  --purple2:#b18aff;
+  --text:#f5f3ff;
+  --muted:#9693aa;
+  --border:#29283b;
+  --green:#49e6a2;
+  --red:#ff5d78;
+}
+*{box-sizing:border-box}
 body{
-background-image:url("dev.jpeg");
-background-size:cover;
-background-position:center;
-background-repeat: no-repeat;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{
+  border:0;
+  cursor:pointer;
+  color:white;
+  background:var(--purple);
+  padding:11px 15px;
+  border-radius:9px;
+  font-weight:bold;
+}
+button:hover{filter:brightness(1.15)}
+button.secondary{background:#29283c}
+button.danger{background:#642638}
+button.active{background:#4a2c83}
+input[type=range]{width:100%;accent-color:var(--purple)}
+select,input[type=text]{
+  background:#202034;
+  color:white;
+  border:1px solid var(--border);
+  padding:10px;
+  border-radius:8px;
+  width:100%;
+}
+header{
+  padding:20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span{color:var(--purple2)}
+.status{font-size:12px;color:var(--green)}
+main{max-width:1400px;margin:auto;padding:18px}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:16px;
+}
+h2{font-size:17px;margin:0 0 14px}
+h3{font-size:14px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.toolbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.toolbar button{flex:1}
+.player{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:12px;
+  align-items:center;
+}
+.bigplay{font-size:20px;width:52px;height:48px}
+.time{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+}
+#masterMeter{
+  height:100px;
+  width:100%;
+  background:#080811;
+  border-radius:9px;
+}
+#spectrum{
+  height:115px;
+  width:100%;
+  background:#080811;
+  border-radius:9px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.control{
+  background:var(--panel2);
+  padding:12px;
+  border-radius:10px;
+}
+.control label{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:8px;
+}
+.track{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  margin-bottom:12px;
+}
+.tracktop{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.trackname{font-weight:bold;overflow-wrap:anywhere}
+.trackrole{
+  color:var(--purple2);
+  font-size:11px;
+  margin-top:4px;
+}
+.wave{
+  width:100%;
+  height:75px;
+  background:#090910;
+  border-radius:8px;
+  display:block;
+  margin:8px 0;
+}
+.trackcontrols{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+}
+.trackcontrols .control{padding:9px}
+.trackcontrols label{font-size:11px}
+.smallbtn{padding:8px 10px;font-size:11px}
+.toggle{background:#29283c}
+.toggle.on{background:#673bb0}
+.effectgrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.uploadbox{
+  border:1px dashed #6843a5;
+  background:#171326;
+  border-radius:12px;
+  text-align:center;
+  padding:25px 12px;
+}
+.uploadbox button{margin:8px}
+input[type=file]{display:none}
+.note{
+  padding:12px;
+  border-radius:9px;
+  background:#211b31;
+  color:#cdbaff;
+  font-size:12px;
+  line-height:1.5;
+}
+.warning{
+  background:#30251b;
+  color:#ffd49c;
+  padding:12px;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.5;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  font-size:12px;
+}
+@media(max-width:700px){
+  main{padding:10px}
+  .grid,.effectgrid{grid-template-columns:1fr}
+  .trackcontrols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .player{grid-template-columns:auto 1fr}
+  .player .timebox{grid-column:1/-1}
 }
 </style>
+</head>
 
+<body>
 
+<header>
+  <div>
+    <div class="logo">NEXA <span>MUSIC STUDIO</span></div>
+    <div class="muted">Version 2.0 • Music production workspace</div>
+  </div>
+  <div class="status" id="status">● Studio ready</div>
+</header>
 
-    <h1 style="text-align: center; color: darkblue;">
-        ABOUT COS 107
-    </h1>
+<main>
 
-    <hr>
+<section class="panel">
+  <h2>Studio Player</h2>
+  <div class="player">
+    <button class="bigplay" id="playBtn" onclick="togglePlayback()">▶</button>
+    <div>
+      <div class="toolbar">
+        <button class="secondary" onclick="pausePlayback()">Pause</button>
+        <button class="secondary" onclick="stopPlayback()">Stop</button>
+        <button class="secondary" onclick="skip(-5)">-5 sec</button>
+        <button class="secondary" onclick="skip(5)">+5 sec</button>
+      </div>
+    </div>
+    <div class="muted timebox">MASTER PLAYER</div>
+  </div>
 
-    <h2>Who We Are</h2>
+  <div style="margin-top:15px">
+    <input id="seek" type="range" min="0" max="100" value="0" step=".1"
+      oninput="seekTo(this.value)">
+    <div class="time">
+      <span id="currentTime">00:00</span>
+      <span id="totalTime">00:00</span>
+    </div>
+  </div>
 
-    <p>
-        Welcome to COS 107! We are dedicated to providing students
-        with basic computer knowledge, practical skills and
-        information about modern technology.
-    </p>
+  <div class="grid" style="margin-top:15px">
+    <div>
+      <label class="muted">Master volume</label>
+      <input type="range" min="0" max="1" step=".01" value=".8"
+        oninput="setMasterVolume(this.value)">
+    </div>
+    <div>
+      <label class="muted">Playback speed</label>
+      <select id="speed" onchange="setSpeed(this.value)">
+        <option value=".5">0.5x</option>
+        <option value=".75">0.75x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2.0x</option>
+      </select>
+    </div>
+  </div>
+</section>
 
-    <h2>Our Mission</h2>
+<section class="panel">
+  <h2>Live Frequency Visualizer</h2>
+  <canvas id="spectrum"></canvas>
+  <p class="muted">Live frequency display while your music is playing.</p>
+</section>
 
-    <p>
-        Our mission is to help students understand computer
-        technology and develop the digital skills needed for
-        education, communication and everyday activities.
-    </p>
+<section class="panel">
+  <h2>Import Audio</h2>
+  <div class="uploadbox">
+    <div style="font-size:30px">🎵</div>
+    <h3>Add music, vocals or beats</h3>
+    <p class="muted">Select MP3, WAV, OGG, M4A, AAC, FLAC or other browser-supported audio files.</p>
+    <button onclick="document.getElementById('audioInput').click()">Choose Music Files</button>
+    <input id="audioInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.mpeg,.mpg" multiple>
+  </div>
 
-    <h2>Our Services</h2>
+  <div class="grid" style="margin-top:14px">
+    <div class="control">
+      <label>Default track type</label>
+      <select id="newRole">
+        <option value="Music">Music</option>
+        <option value="Vocals">Vocals</option>
+        <option value="Instrumental / Beat">Instrumental / Beat</option>
+        <option value="Backing vocals">Backing vocals</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <div class="control">
+      <label>Import tip</label>
+      <p class="muted">You can import a vocal stem and beat stem as separate tracks and mix them independently.</p>
+    </div>
+  </div>
+</section>
 
-    <ul>
-        <li>
-            <b>Computer Education:</b>
-            Providing basic computer knowledge and ICT education.
-        </li>
+<section class="panel">
+  <div class="tracktop">
+    <h2 style="margin:0">Multitrack Timeline</h2>
+    <span class="muted" id="trackCount">0 tracks</span>
+  </div>
+  <div id="tracks">
+    <p class="muted">Your imported audio tracks will appear here.</p>
+  </div>
+</section>
 
-        <li>
-            <b>Web Development:</b>
-            Teaching basic HTML and website development skills.
-        </li>
+<section class="panel">
+  <h2>Audio Effects & Equalizer</h2>
+  <div class="effectgrid">
+    <div class="control">
+      <label>Bass</label>
+      <input id="bass" type="range" min="-18" max="18" value="0"
+        oninput="setEQ('bass',this.value)">
+      <div class="muted" id="bassValue">0 dB</div>
+    </div>
+    <div class="control">
+      <label>Treble</label>
+      <input id="treble" type="range" min="-18" max="18" value="0"
+        oninput="setEQ('treble',this.value)">
+      <div class="muted" id="trebleValue">0 dB</div>
+    </div>
+    <div class="control">
+      <label>Pan</label>
+      <input id="pan" type="range" min="-1" max="1" step=".01" value="0"
+        oninput="setPan(this.value)">
+      <div class="muted" id="panValue">Center</div>
+    </div>
+    <div class="control">
+      <label>Reverb</label>
+      <input id="reverb" type="range" min="0" max="1" step=".01" value="0"
+        oninput="setEffect('reverb',this.value)">
+      <div class="muted" id="reverbValue">0%</div>
+    </div>
+    <div class="control">
+      <label>Echo / Delay</label>
+      <input id="echo" type="range" min="0" max="1" step=".01" value="0"
+        oninput="setEffect('echo',this.value)">
+      <div class="muted" id="echoValue">0%</div>
+    </div>
+    <div class="control">
+      <label>Noise gate</label>
+      <select id="gate" onchange="setGate(this.value)">
+        <option value="off">Off</option>
+        <option value="light">Light</option>
+        <option value="medium">Medium</option>
+      </select>
+      <div class="muted">Basic noise reduction control</div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:12px">
+    These global EQ and effect controls affect the overall mix. Track volume, mute and solo can be adjusted individually.
+  </p>
+</section>
 
-        <li>
-            <b>Technical Support:</b>
-            Providing basic assistance with computer-related problems.
-        </li>
-    </ul>
+<section class="panel">
+  <h2>Auto-Tune / Pitch Correction</h2>
+  <div class="grid">
+    <div class="control">
+      <label>Correction style</label>
+      <select id="tuneStyle">
+        <option value="natural">Natural Auto-Tune</option>
+        <option value="robotic">Robotic Auto-Tune</option>
+      </select>
+    </div>
+    <div class="control">
+      <label>Musical key</label>
+      <select id="tuneKey">
+        <option>C</option><option>C#</option><option>D</option>
+        <option>D#</option><option>E</option><option>F</option>
+        <option>F#</option><option>G</option><option>G#</option>
+        <option>A</option><option>A#</option><option>B</option>
+      </select>
+    </div>
+    <div class="control">
+      <label>Scale</label>
+      <select id="tuneScale">
+        <option value="major">Major</option>
+        <option value="minor">Minor</option>
+        <option value="chromatic">Chromatic</option>
+      </select>
+    </div>
+    <div class="control">
+      <label>Correction strength</label>
+      <input id="tuneStrength" type="range" min="0" max="100" value="70">
+      <div class="muted"><span id="strengthValue">70</span>%</div>
+    </div>
+  </div>
+  <button style="width:100%;margin-top:13px" onclick="applyAutoTune()">
+    Apply Auto-Tune to Selected Vocal
+  </button>
+  <p class="muted" style="margin-top:10px">
+    Select a vocal track first. A connected pitch-correction engine is required for actual natural or robotic pitch correction.
+  </p>
+  <div class="warning" id="tuneMessage">
+    Auto-Tune processing service is not connected yet. The controls are ready, but this feature needs a pitch-correction engine to process audio.
+  </div>
+</section>
 
-    <h2>Course Information</h2>
+<section class="panel">
+  <h2>Vocal & Beat Separation</h2>
+  <div class="grid">
+    <div class="control">
+      <h3>🎤 Extract vocals</h3>
+      <p class="muted">Separate the singer's voice from the instrumental.</p>
+      <button style="width:100%" onclick="separateAudio('vocals')">Extract Vocals</button>
+    </div>
+    <div class="control">
+      <h3>🥁 Extract instrumental</h3>
+      <p class="muted">Separate the beat and instrumental from the vocals.</p>
+      <button style="width:100%" onclick="separateAudio('instrumental')">Extract Beat</button>
+    </div>
+  </div>
+  <div class="note" style="margin-top:13px">
+    When separation is connected, NEXA will create two separate tracks: Vocals and Instrumental. You can mute either one, adjust their volume, or add another beat.
+  </div>
+  <div class="warning" id="separationMessage" style="margin-top:12px">
+    Automatic separation needs a connected AI audio-separation service. You can already import separate vocal and instrumental files above and mix them independently.
+  </div>
+</section>
 
-    <p><b>Course Code:</b> COS 107</p>
-    <p><b>Level:</b> 100 Level</p>
-    <p><b>Institution:</b> Babcock University</p>
+<section class="panel">
+  <h2>Export Your Mix</h2>
+  <div class="toolbar">
+    <button onclick="startRecording()">● Record Mix</button>
+    <button class="secondary" onclick="stopRecording()">Stop Recording</button>
+  </div>
+  <p class="muted" id="recordStatus" style="margin-top:10px">
+    Record the live master output and save it as an audio file.
+  </p>
+  <div class="note">
+    Export records the sound being played through the master output. Start playback before recording your mix.
+  </div>
+</section>
 
-    <hr>
+</main>
 
-    <h2>Contact Us</h2>
+<footer>NEXA MUSIC STUDIO 2.0 • Create. Mix. Produce.</footer>
 
-    <p>
-        Do you have questions or need more information?
-        Feel free to contact us.
-    </p>
+<script>
+/* --------------------------------------------------
+   NEXA CONFIGURATION
 
-    <p>
-        <b>Phone Number:</b>
-        <a href="tel:07045823082">07045823082</a>
-    </p>
+   Connect these URLs to your own secure backend when
+   you have a source-separation and pitch-correction API.
 
-    <p>
-        <b>Email Address:</b>
-        <a href="mailto:samuelomoyajowo12@gmail.com">
-            samuelomoyajowo12@gmail.com
-        </a>
-    </p>
+   Do not put private API keys in this HTML file.
+-------------------------------------------------- */
 
-    <hr>
+const SEPARATION_API_URL = "";
+const AUTOTUNE_API_URL = "";
 
-    <p style="text-align: center;">
-        <a href="index.html">Back to Home</a>
-    </p>
+let audioContext;
+let masterGain;
+let masterAnalyser;
+let bassFilter;
+let trebleFilter;
+let panNode;
+let reverbGain;
+let delayNode;
+let delayGain;
+let recorder;
+let recordedChunks = [];
 
-    <p style="text-align: center;">
-        &copy; 2026 COS 107. All Rights Reserved.
-    </p><table border "4">
-<font size "16">
+let tracks = [];
+let nextId = 1;
+let isPlaying = false;
+let playStartTime = 0;
+let playStartPosition = 0;
+let playPosition = 0;
+let timerFrame = null;
+let recordingDestination = null;
+let masterStreamDestination = null;
+let animationFrame = null;
 
-<tr>
-<th>S/N</th>
-<th>Names</th>
-<th>Matric</th>
-<th>Department</th>
+const $ = id => document.getElementById(id);
 
-</tr>
-<tr>
-<td>1</td>
-<td>SAMUEL OMOYAJOWO</td>
-<td>26/2696</td>
-<td> CYBER SECURITY
-</tr>
+function setStatus(message){
+  $("status").textContent = "● " + message;
+}
 
-</tr>
-<tr>
-<td>2</td>
-<td>ATIGBI DIAMOND</td>
-<td>26/0708</td>
-<td> CYBER SECURITY
-</tr>
+function getAudioContext(){
+  if(!audioContext){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) throw new Error("Your browser does not support Web Audio.");
+    audioContext = new AC();
 
-</tr>
-<tr>
-<td>3</td>
-<td>BOKESHEMI DANIEL</td>
-<td>22/2235</td>
-<td> CYBER SECURITY
-</tr>
+    masterGain = audioContext.createGain();
+    masterAnalyser = audioContext.createAnalyser();
+    masterAnalyser.fftSize = 2048;
 
-</tr>
-<tr>
-<td>4</td>
-<td>IWAEGBE TIMOLEO</td>
-<td>26/1866</td>
-<td> CYBER SECURITY
-</tr>
+    bassFilter = audioContext.createBiquadFilter();
+    bassFilter.type = "lowshelf";
+    bassFilter.frequency.value = 200;
 
-</tr>
-<tr>
-<td>5</td>
-<td>CHUKWUDI DAVID</td>
-<td>26/2818</td>
-<td> CYBER SECURITY
-</tr>
+    trebleFilter = audioContext.createBiquadFilter();
+    trebleFilter.type = "highshelf";
+    trebleFilter.frequency.value = 4000;
 
-</table>
+    panNode = audioContext.createStereoPanner ?
+      audioContext.createStereoPanner() : null;
 
-<form>
-      Name:<input type="text">
-      Email:<input type="email">
-      <br>
-         Password:<input type="password">
-      <br>
-      <br>
-         <input type="file">
-     <br>
-        <input type="checkbox">ssce
-        <input type="checkbox">bsce
-        <input type="checkbox">mba
-         <br><br>
+    reverbGain = audioContext.createGain();
+    reverbGain.gain.value = 0;
 
+    delayNode = audioContext.createDelay(2);
+    delayNode.delayTime.value = .28;
+
+    delayGain = audioContext.createGain();
+    delayGain.gain.value = 0;
+
+    const dry = audioContext.createGain();
+    const wet = audioContext.createGain();
+    wet.gain.value = 0;
+
+    bassFilter.connect(trebleFilter);
+
+    let lastNode = trebleFilter;
+
+    if(panNode){
+      lastNode.connect(panNode);
+      lastNode = panNode;
+    }
+
+    lastNode.connect(dry);
+    dry.connect(masterAnalyser);
+
+    lastNode.connect(delayNode);
+    delayNode.connect(delayGain);
+    delayGain.connect(masterAnalyser);
+
+    masterAnalyser.connect(masterGain);
+    masterGain.connect(audioContext.destination);
+
+    masterStreamDestination = audioContext.createMediaStreamDestination();
+    masterGain.connect(masterStreamDestination);
+
+    drawSpectrum();
+  }
+
+  if(audioContext.state === "suspended"){
+    audioContext.resume();
+  }
+  return audioContext;
+}
+
+function formatTime(seconds){
+  if(!Number.isFinite(seconds)) seconds = 0;
+  const m = Math.floor(seconds/60);
+  const s = Math.floor(seconds%60);
+  return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function totalDuration(){
+  return tracks.reduce((max,t)=>Math.max(max,t.buffer.duration),0);
+}
+
+function getCurrentPosition(){
+  if(isPlaying && audioContext){
+    return Math.min(
+      playStartPosition + (audioContext.currentTime-playStartTime)*getSpeed(),
+      totalDuration()
+    );
+  }
+  return playPosition;
+}
+
+function getSpeed(){
+  return Number($("speed").value) || 1;
+}
+
+function updateClock(){
+  const duration = totalDuration();
+  const position = getCurrentPosition();
+  playPosition = position;
+
+  $("currentTime").textContent = formatTime(position);
+  $("totalTime").textContent = formatTime(duration);
+  $("seek").value = duration ? position/duration*100 : 0;
+
+  if(isPlaying && position >= duration){
+    stopPlayback();
+    return;
+  }
+
+  if(isPlaying){
+    timerFrame = requestAnimationFrame(updateClock);
+  }
+}
+
+function updatePlayButton(){
+  $("playBtn").textContent = isPlaying ? "Ⅱ" : "▶";
+}
+
+function getAudibleGain(track){
+  const hasSolo = tracks.some(t=>t.solo);
+  if(track.muted) return 0;
+  if(hasSolo && !track.solo) return 0;
+  return track.volume;
+}
+
+function updateTrackGain(track){
+  if(track.gainNode){
+    track.gainNode.gain.setTargetAtTime(
+      getAudibleGain(track),
+      audioContext.currentTime,
+      .015
+    );
+  }
+}
+
+function updateAllGains(){
+  tracks.forEach(updateTrackGain);
+}
+
+function makeTrackNodes(track){
+  getAudioContext();
+
+  track.bass = audioContext.createBiquadFilter();
+  track.bass.type = "lowshelf";
+  track.bass.frequency.value = 200;
+
+  track.treble = audioContext.createBiquadFilter();
+  track.treble.type = "highshelf";
+  track.treble.frequency.value = 4000;
+
+  track.gainNode = audioContext.createGain();
+  track.gainNode.gain.value = getAudibleGain(track);
+
+  track.bass.connect(track.treble);
+  track.treble.connect(track.gainNode);
+
+  if(panNode){
+    track.gainNode.connect(panNode);
+  }else{
+    track.gainNode.connect(masterAnalyser);
+  }
+}
+
+function drawWave(canvas,buffer){
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width = canvas.clientWidth * (window.devicePixelRatio||1);
+  const h = canvas.height = canvas.clientHeight * (window.devicePixelRatio||1);
+
+  ctx.fillStyle = "#090910";
+  ctx.fillRect(0,0,w,h);
+
+  const data = buffer.getChannelData(0);
+  const step = Math.max(1,Math.floor(data.length/w));
+  const middle = h/2;
+
+  ctx.strokeStyle = "#a77aff";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+
+  for(let x=0;x<w;x++){
+    let min=1,max=-1;
+    const start=x*step;
+    for(let j=0;j<step && start+j<data.length;j++){
+      const v=data[start+j];
+      if(v<min) min=v;
+      if(v>max) max=v;
+    }
+    ctx.moveTo(x,middle+min*middle*.85);
+    ctx.lineTo(x,middle+max*middle*.85);
+  }
+  ctx.stroke();
+}
+
+function renderTracks(){
+  const container=$("tracks");
+  container.innerHTML="";
+
+  if(!tracks.length){
+    container.innerHTML='<p class="muted">Your imported audio tracks will appear here.</p>';
+  }
+
+  tracks.forEach(track=>{
+    const div=document.createElement("div");
+    div.className="track";
+    div.innerHTML=`
+      <div class="tracktop">
+        <div style="min-width:0">
+          <div class="trackname"></div>
+          <div class="trackrole"></div>
+        </div>
+        <div class="toolbar">
+          <button class="smallbtn toggle ${track.muted?'on':''}" data-action="mute">
+            ${track.muted?'Unmute':'Mute'}
+          </button>
+          <button class="smallbtn toggle ${track.solo?'on':''}" data-action="solo">
+            ${track.solo?'Solo ON':'Solo'}
+          </button>
+          <button class="smallbtn danger" data-action="delete">Delete</button>
+        </div>
+      </div>
+      <canvas class="wave"></canvas>
+      <div class="trackcontrols">
+        <div class="control">
+          <label>Volume</label>
+          <input data-control="volume" type="range" min="0" max="1.5" step=".01" value="${track.volume}">
+        </div>
+        <div class="control">
+          <label>Pan</label>
+          <input data-control="pan" type="range" min="-1" max="1" step=".01" value="${track.pan}">
+        </div>
+        <div class="control">
+          <label>Bass</label>
+          <input data-control="bass" type="range" min="-18" max="18" value="${track.bassValue}">
+        </div>
+        <div class="control">
+          <label>Treble</label>
+          <input data-control="treble" type="range" min="-18" max="18" value="${track.trebleValue}">
+        </div>
+        <div class="control">
+          <label>Track type</label>
+          <select data-control="role">
+            ${["Music","Vocals","Instrumental / Beat","Backing vocals","Other"].map(r=>
+              `<option ${track.role===r?'selected':''}>${r}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div class="control">
+          <label>Playback start</label>
+          <input data-control="offset" type="range" min="0" max="${Math.max(1,track.buffer.duration)}" step=".1" value="${track.offset}">
+        </div>
+        <div class="control">
+          <label>Duration</label>
+          <div class="muted">${formatTime(track.buffer.duration)}</div>
+        </div>
+        <div class="control">
+          <label>Track ID</label>
+          <div class="muted">NX-${track.id}</div>
+        </div>
+      </div>`;
+
+    div.querySelector(".trackname").textContent=track.name;
+    div.querySelector(".trackrole").textContent=track.role;
+
+    const canvas=div.querySelector("canvas");
+    requestAnimationFrame(()=>drawWave(canvas,track.buffer));
+
+    div.querySelectorAll("[data-action]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        const action=button.dataset.action;
+
+        if(action==="mute"){
+          track.muted=!track.muted;
+          updateAllGains();
+          renderTracks();
+        }
+
+        if(action==="solo"){
+          track.solo=!track.solo;
+          updateAllGains();
+          renderTracks();
+        }
+
+        if(action==="delete"){
+          if(isPlaying) pausePlayback();
+          if(track.source){
+            try{track.source.stop()}catch(e){}
+          }
+          tracks=tracks.filter(t=>t!==track);
+          playPosition=Math.min(playPosition,totalDuration());
+          renderTracks();
+          updateClock();
+        }
+      });
+    });
+
+    div.querySelectorAll("[data-control]").forEach(control=>{
+      control.addEventListener("input",()=>{
+        const key=control.dataset.control;
+        const value=control.value;
+
+        if(key==="volume"){
+          track.volume=Number(value);
+          updateTrackGain(track);
+        }
+
+        if(key==="pan"){
+          track.pan=Number(value);
+          if(track.panNode) track.panNode.pan.value=track.pan;
+        }
+
+        if(key==="bass"){
+          track.bassValue=Number(value);
+          track.bass.gain.value=track.bassValue;
+        }
+
+        if(key==="treble"){
+          track.trebleValue=Number(value);
+          track.treble.gain.value=track.trebleValue;
+        }
+
+        if(key==="role"){
+          track.role=value;
+          renderTracks();
+        }
+
+        if(key==="offset"){
+          track.offset=Number(value);
+        }
+      });
+    });
+
+    container.appendChild(div);
+  });
+
+  $("trackCount").textContent=tracks.length+" track"+(tracks.length===1?"":"s");
+}
+
+$("audioInput").addEventListener("change",async function(){
+  const files=Array.from(this.files||[]);
+  if(!files.length) return;
+
+  setStatus("Importing audio...");
+
+  try{
+    getAudioContext();
+
+    for(const file of files){
+      const ext=file.name.split(".").pop().toLowerCase();
+      const allowed=["mp3","wav","ogg","m4a","aac","flac","webm","mpeg","mpg"];
+
+      if(!allowed.includes(ext) && !(file.type||"").startsWith("audio/")){
+        alert(file.name+" is not a supported audio file.");
+        continue;
+      }
+
+      try{
+        const bytes=await file.arrayBuffer();
+        const buffer=await audioContext.decodeAudioData(bytes.slice(0));
+
+        const track={
+          id:nextId++,
+          name:file.name,
+          role:$("newRole").value,
+          buffer,
+          volume:1,
+          muted:false,
+          solo:false,
+          pan:0,
+          bassValue:0,
+          trebleValue:0,
+          offset:0,
+          source:null,
+          gainNode:null,
+          bass:null,
+          treble:null
+        };
+
+        makeTrackNodes(track);
+        tracks.push(track);
+      }catch(error){
+        console.error(error);
+        alert("Could not decode "+file.name+
+          ". If it is an MPEG video, convert it to MP3 first.");
+      }
+    }
+
+    renderTracks();
+    updateClock();
+    setStatus("Audio imported");
+  }catch(error){
+    alert(error.message);
+    setStatus("Import failed");
+  }
+
+  this.value="";
+});
+
+function startSources(position){
+  getAudioContext();
+
+  tracks.forEach(track=>{
+    if(track.source){
+      try{track.source.stop()}catch(e){}
+    }
+
+    track.source=null;
+
+    const startOffset=Math.max(0,position-track.offset);
+    if(startOffset>=track.buffer.duration) return;
+
+    const source=audioContext.createBufferSource();
+    source.buffer=track.buffer;
+    source.playbackRate.value=getSpeed();
+
+    source.connect(track.bass);
+    track.source=source;
+
+    updateTrackGain(track);
+
+    source.start(0,startOffset);
+  });
+
+  playStartPosition=position;
+  playStartTime=audioContext.currentTime;
+  isPlaying=true;
+  updatePlayButton();
+  cancelAnimationFrame(timerFrame);
+  updateClock();
+}
+
+function togglePlayback(){
+  if(isPlaying){
+    pausePlayback();
+  }else{
+    if(!tracks.length){
+      alert("Add an audio file first.");
+      return;
+    }
+    if(playPosition>=totalDuration()) playPosition=0;
+    startSources(playPosition);
+  }
+}
+
+function pausePlayback(){
+  if(!isPlaying) return;
+
+  playPosition=getCurrentPosition();
+  isPlaying=false;
+
+  tracks.forEach(track=>{
+    if(track.source){
+      try{track.source.stop()}catch(e){}
+      track.source=null;
+    }
+  });
+
+  cancelAnimationFrame(timerFrame);
+  updatePlayButton();
+  updateClock();
+}
+
+function stopPlayback(){
+  if(isPlaying){
+    tracks.forEach(track=>{
+      if(track.source){
+        try{track.source.stop()}catch(e){}
+        track.source=null;
+      }
+    });
+  }
+
+  isPlaying=false;
+  playPosition=0;
+  cancelAnimationFrame(timerFrame);
+  updatePlayButton();
+  updateClock();
+}
+
+function seekTo(value){
+  const duration=totalDuration();
+  const newPosition=duration*(Number(value)/100);
+
+  playPosition=newPosition;
+
+  if(isPlaying){
+    startSources(newPosition);
+  }else{
+    updateClock();
+  }
+}
+
+function skip(seconds){
+  const next=Math.max(0,Math.min(totalDuration(),getCurrentPosition()+seconds));
+  playPosition=next;
+  if(isPlaying) startSources(next);
+  else updateClock();
+}
+
+function setSpeed(value){
+  const position=getCurrentPosition();
+  if(isPlaying) startSources(position);
+}
+
+function setMasterVolume(value){
+  getAudioContext();
+  masterGain.gain.value=Number(value);
+}
+
+function setEQ(type,value){
+  getAudioContext();
+  if(type==="bass"){
+    bassFilter.gain.value=Number(value);
+    $("bassValue").textContent=value+" dB";
+  }else{
+    trebleFilter.gain.value=Number(value);
+    $("trebleValue").textContent=value+" dB";
+  }
+}
+
+function setPan(value){
+  getAudioContext();
+  if(panNode) panNode.pan.value=Number(value);
+  const v=Number(value);
+  $("panValue").textContent=v===0?"Center":v<0?"Left "+Math.round(-v*100)+"%":"Right "+Math.round(v*100)+"%";
+}
+
+function setEffect(type,value){
+  const v=Number(value);
+  getAudioContext();
+
+  if(type==="reverb"){
+    // Simple room-style delay ambience.
+    delayGain.gain.value=v*.45;
+    $("reverbValue").textContent=Math.round(v*100)+"%";
+  }else{
+    delayGain.gain.value=v*.65;
+    $("echoValue").textContent=Math.round(v*100)+"%";
+  }
+}
+
+function setGate(value){
+  // A basic noise gate requires a dedicated dynamics processor.
+  // This selector is reserved for the future gate implementation.
+  if(value!=="off"){
+    alert("The advanced noise gate processor has not been connected yet.");
+  }
+}
+
+function drawSpectrum(){
+  const canvas=$("spectrum");
+  const ctx=canvas.getContext("2d");
+
+  function draw(){
+    animationFrame=requestAnimationFrame(draw);
+
+    const w=canvas.width=canvas.clientWidth*(window.devicePixelRatio||1);
+    const h=canvas.height=canvas.clientHeight*(window.devicePixelRatio||1);
+
+    ctx.fillStyle="#080811";
+    ctx.fillRect(0,0,w,h);
+
+    if(!masterAnalyser) return;
+
+    const data=new Uint8Array(masterAnalyser.frequencyBinCount);
+    masterAnalyser.getByteFrequencyData(data);
+
+    const bars=64;
+    const gap=3;
+    const barWidth=(w-gap*(bars-1))/bars;
+
+    for(let i=0;i<bars;i++){
+      const index=Math.floor(i*data.length/bars);
+      const height=(data[index]/255)*h*.9;
+      const x=i*(barWidth+gap);
+
+      const gradient=ctx.createLinearGradient(0,h-height,0,h);
+      gradient.addColorStop(0,"#d1aaff");
+      gradient.addColorStop(1,"#7138c9");
+
+      ctx.fillStyle=gradient;
+      ctx.fillRect(x,h-height,barWidth,height);
+    }
+  }
+  draw();
+}
+
+async function separateAudio(type){
+  if(!tracks.length){
+    alert("Import a music track first.");
+    return;
+  }
+
+  const sourceTrack=tracks[0];
+
+  if(!SEPARATION_API_URL){
+    $("separationMessage").textContent=
+      "Automatic "+type+" extraction needs an AI separation service. " +
+      "The studio does not yet have a connected separation server. " +
+      "You can import separate vocal and instrumental files as tracks.";
+    alert("The AI separation service has not been connected yet.");
+    return;
+  }
+
+  const buttonText=type==="vocals"?"Extracting vocals...":"Extracting instrumental...";
+  $("separationMessage").textContent=buttonText;
+
+  try{
+    const blob=await bufferToWav(sourceTrack.buffer);
+    const form=new FormData();
+    form.append("audio",blob,"nexa-source.wav");
+    form.append("type",type);
+
+    const response=await fetch(SEPARATION_API_URL,{
+      method:"POST",
+      body:form
+    });
+
+    if(!response.ok) throw new Error("Separation service returned an error.");
+
+    const result=await response.json();
+
+    if(!result.url) throw new Error("The service did not return an audio URL.");
+
+    const audioResponse=await fetch(result.url);
+    if(!audioResponse.ok) throw new Error("Could not download separated audio.");
+
+    const separatedBuffer=await audioContext.decodeAudioData(
+      await audioResponse.arrayBuffer()
+    );
+
+    const track={
+      id:nextId++,
+      name:type==="vocals"?"Extracted Vocals":"Extracted Instrumental",
+      role:type==="vocals"?"Vocals":"Instrumental / Beat",
+      buffer:separatedBuffer,
+      volume:1,
+      muted:false,
+      solo:false,
+      pan:0,
+      bassValue:0,
+      trebleValue:0,
+      offset:0,
+      source:null
+    };
+
+    makeTrackNodes(track);
+    tracks.push(track);
+    renderTracks();
+
+    $("separationMessage").textContent="Separation complete.";
+  }catch(error){
+    $("separationMessage").textContent=error.message;
+    alert(error.message);
+  }
+}
+
+async function applyAutoTune(){
+  const selected=tracks.find(t=>t.role==="Vocals");
+
+  if(!selected){
+    alert("Import or create a vocal track first, then set its type to Vocals.");
+    return;
+  }
+
+  if(!AUTOTUNE_API_URL){
+    $("tuneMessage").textContent=
+      "The pitch-correction engine is not connected yet. " +
+      "Your selected style, musical key, scale and strength are ready to send " +
+      "once the processing service is configured.";
+    alert("A pitch-correction service must be connected before Auto-Tune can process the vocals.");
+    return;
+  }
+
+  $("tuneMessage").textContent="Processing vocals...";
+
+  try{
+    const form=new FormData();
+    form.append("audio",await bufferToWav(selected.buffer),"vocal.wav");
+    form.append("style",$("tuneStyle").value);
+    form.append("key",$("tuneKey").value);
+    form.append("scale",$("tuneScale").value);
+    form.append("strength",$("tuneStrength").value);
+
+    const response=await fetch(AUTOTUNE_API_URL,{
+      method:"POST",
+      body:form
+    });
+
+    if(!response.ok) throw new Error("Auto-Tune processing failed.");
+
+    const result=await response.json();
+    if(!result.url) throw new Error("The Auto-Tune service returned no audio URL.");
+
+    const audioResponse=await fetch(result.url);
+    const newBuffer=await audioContext.decodeAudioData(
+      await audioResponse.arrayBuffer()
+    );
+
+    selected.buffer=newBuffer;
+    selected.name="Auto-Tuned - "+selected.name;
+
+    renderTracks();
+    $("tuneMessage").textContent="Auto-Tune processing completed.";
+  }catch(error){
+    $("tuneMessage").textContent=error.message;
+    alert(error.message);
+  }
+}
+
+$("tuneStrength").addEventListener("input",function(){
+  $("strengthValue").textContent=this.value;
+});
+
+function bufferToWav(buffer){
+  const channels=buffer.numberOfChannels;
+  const sampleRate=buffer.sampleRate;
+  const frames=buffer.length;
+  const bytesPerSample=2;
+  const blockAlign=channels*bytesPerSample;
+  const dataSize=frames*blockAlign;
+
+  const arrayBuffer=new ArrayBuffer(44+dataSize);
+  const view=new DataView(arrayBuffer);
+
+  function writeString(offset,string){
+    for(let i=0;i<string.length;i++){
+      view.setUint8(offset+i,string.charCodeAt(i));
+    }
+  }
+
+  writeString(0,"RIFF");
+  view.setUint32(4,36+dataSize,true);
+  writeString(8,"WAVE");
+  writeString(12,"fmt ");
+  view.setUint32(16,16,true);
+  view.setUint16(20,1,true);
+  view.setUint16(22,channels,true);
+  view.setUint32(24,sampleRate,true);
+  view.setUint32(28,sampleRate*blockAlign,true);
+  view.setUint16(32,blockAlign,true);
+  view.setUint16(34,16,true);
+  writeString(36,"data");
+  view.setUint32(40,dataSize,true);
+
+  const channelData=[];
+  for(let c=0;c<channels;c++){
+    channelData.push(buffer.getChannelData(c));
+  }
+
+  let offset=44;
+
+  for(let i=0;i<frames;i++){
+    for(let c=0;c<channels;c++){
+      let sample=Math.max(-1,Math.min(1,channelData[c][i]));
+      view.setInt16(offset,sample<0?sample*32768:sample*32767,true);
+      offset+=2;
+    }
+  }
+
+  return new Blob([arrayBuffer],{type:"audio/wav"});
+}
+
+function startRecording(){
+  if(!tracks.length){
+    alert("Import music and start playback first.");
+    return;
+  }
+
+  if(!window.MediaRecorder){
+    alert("Audio recording is not supported by this browser.");
+    return;
+  }
+
+  getAudioContext();
+
+  if(!isPlaying){
+    alert("Press Play first, then press Record Mix.");
+    return;
+  }
+
+  try{
+    recordedChunks=[];
+
+    const stream=masterStreamDestination.stream;
+    const mimeType=MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+      ?"audio/webm;codecs=opus":"audio/webm";
+
+    recorder=new MediaRecorder(stream,{mimeType});
+
+    recorder.ondataavailable=e=>{
+      if(e.data.size) recordedChunks.push(e.data);
+    };
+
+    recorder.onstop=()=>{
+      const blob=new Blob(recordedChunks,{type:"audio/webm"});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+      a.href=url;
+      a.download="NEXA-MIX.webm";
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      $("recordStatus").textContent="Your mix has been exported.";
+    };
+
+    recorder.start();
+    $("recordStatus").textContent="Recording your live master mix...";
+  }catch(error){
+    alert("Recording could not start: "+error.message);
+  }
+}
+
+function stopRecording(){
+  if(recorder && recorder.state!=="inactive"){
+    recorder.stop();
+    $("recordStatus").textContent="Preparing your export...";
+  }
+}
+
+window.addEventListener("beforeunload",()=>{
+  cancelAnimationFrame(timerFrame);
+  cancelAnimationFrame(animationFrame);
+});
+
+</script>
 </body>
 </html>
-
-
